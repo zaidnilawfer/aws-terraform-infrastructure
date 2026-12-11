@@ -1,0 +1,5 @@
+# Copy to backend.hcl (git-ignored) and fill in the values printed by
+# `terraform output` in the bootstrap stack.
+bucket         = "zn-platform-tfstate-<account-id>"
+dynamodb_table = "zn-platform-tf-locks"
+region         = "ap-south-1"
