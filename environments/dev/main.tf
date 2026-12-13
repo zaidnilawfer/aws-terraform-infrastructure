@@ -11,4 +11,10 @@ module "vpc" {
 
   # Dev keeps costs down: no NAT gateway until private workloads need egress.
   enable_nat_gateway = false
+
+  # Only rejected traffic, kept for a week: enough to debug security group
+  # and NACL issues without paying to ingest every accepted packet.
+  enable_flow_logs         = true
+  flow_logs_traffic_type   = "REJECT"
+  flow_logs_retention_days = 7
 }
