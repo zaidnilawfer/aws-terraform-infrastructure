@@ -3,7 +3,7 @@
 ## Networking
 - [x] Remote state backend (S3 + DynamoDB)
 - [x] Multi-AZ VPC module with optional NAT
-- [ ] VPC flow logs to CloudWatch (module toggle)
+- [x] VPC flow logs to CloudWatch (module toggle)
 - [ ] Security groups module (ALB, app, database tiers)
 
 ## Compute & containers
