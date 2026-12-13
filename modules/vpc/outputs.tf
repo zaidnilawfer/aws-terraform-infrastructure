@@ -27,3 +27,8 @@ output "nat_gateway_ids" {
   description = "IDs of the NAT gateways (empty when NAT is disabled)."
   value       = aws_nat_gateway.this[*].id
 }
+
+output "flow_logs_log_group_name" {
+  description = "CloudWatch log group receiving VPC flow logs (null when disabled)."
+  value       = one(aws_cloudwatch_log_group.flow_logs[*].name)
+}
