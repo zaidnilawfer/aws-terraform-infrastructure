@@ -4,7 +4,7 @@
 - [x] Remote state backend (S3 + DynamoDB)
 - [x] Multi-AZ VPC module with optional NAT
 - [x] VPC flow logs to CloudWatch (module toggle)
-- [ ] Security groups module (ALB, app, database tiers)
+- [x] Security groups module (ALB, app, database tiers)
 
 ## Compute & containers
 - [ ] ECR repositories with lifecycle policy and scan on push

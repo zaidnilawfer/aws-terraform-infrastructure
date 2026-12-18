@@ -16,7 +16,8 @@ security-scans every change.
 .
 ├── bootstrap/            # S3 state bucket + DynamoDB lock table (applied once)
 ├── modules/
-│   └── vpc/              # Multi-AZ VPC, public/private subnets, optional NAT
+│   ├── vpc/              # Multi-AZ VPC, public/private subnets, optional NAT, flow logs
+│   └── security-groups/  # ALB -> app -> database tier security groups
 └── environments/
     └── dev/              # Dev stack composed from modules
 ```
@@ -35,6 +36,7 @@ flowchart TB
         end
     end
     IGW[Internet Gateway] --- PubA & PubB
+    SG["Security groups<br/>ALB → app → DB"] -.-> VPC
     State[(S3 state + DynamoDB lock)] -.-> VPC
 ```
 
@@ -64,6 +66,9 @@ terraform apply dev.tfplan
   small VPC, so they're enabled per environment only when needed.
 - **/20 subnet plan.** Public subnets use indexes 0–3 and private subnets
   8–11, which leaves space for a data tier without renumbering.
+- **Tiered security groups.** The ALB, app and database groups only accept
+  traffic from the tier in front, referenced by group ID. The database has no
+  egress at all. See [the module README](modules/security-groups/README.md).
 - **`default_tags`.** Every resource is tagged with project, environment and
   `ManagedBy` for cost allocation.
 
