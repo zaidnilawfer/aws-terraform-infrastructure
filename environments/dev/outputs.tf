@@ -17,3 +17,12 @@ output "flow_logs_log_group_name" {
   description = "CloudWatch log group with the dev VPC's rejected-traffic flow logs."
   value       = module.vpc.flow_logs_log_group_name
 }
+
+output "security_group_ids" {
+  description = "Security group IDs for the ALB, app and database tiers."
+  value = {
+    alb = module.security_groups.alb_security_group_id
+    app = module.security_groups.app_security_group_id
+    db  = module.security_groups.db_security_group_id
+  }
+}

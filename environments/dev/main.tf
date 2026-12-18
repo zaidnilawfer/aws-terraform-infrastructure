@@ -18,3 +18,12 @@ module "vpc" {
   flow_logs_traffic_type   = "REJECT"
   flow_logs_retention_days = 7
 }
+
+module "security_groups" {
+  source = "../../modules/security-groups"
+
+  name     = local.name
+  vpc_id   = module.vpc.vpc_id
+  app_port = 8080 # Ticketing API (Spring Boot)
+  db_port  = 3306 # MySQL
+}
