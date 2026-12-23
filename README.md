@@ -17,7 +17,8 @@ security-scans every change.
 ├── bootstrap/            # S3 state bucket + DynamoDB lock table (applied once)
 ├── modules/
 │   ├── vpc/              # Multi-AZ VPC, public/private subnets, optional NAT, flow logs
-│   └── security-groups/  # ALB -> app -> database tier security groups
+│   ├── security-groups/  # ALB -> app -> database tier security groups
+│   └── ecr/              # Container registries: immutable tags, scanning, lifecycle
 └── environments/
     └── dev/              # Dev stack composed from modules
 ```
@@ -69,6 +70,9 @@ terraform apply dev.tfplan
 - **Tiered security groups.** The ALB, app and database groups only accept
   traffic from the tier in front, referenced by group ID. The database has no
   egress at all. See [the module README](modules/security-groups/README.md).
+- **Immutable, scanned images.** ECR repositories refuse to overwrite a tag,
+  scan every push for CVEs, and expire old images automatically. See
+  [the module README](modules/ecr/README.md).
 - **`default_tags`.** Every resource is tagged with project, environment and
   `ManagedBy` for cost allocation.
 

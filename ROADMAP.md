@@ -7,7 +7,7 @@
 - [x] Security groups module (ALB, app, database tiers)
 
 ## Compute & containers
-- [ ] ECR repositories with lifecycle policy and scan on push
+- [x] ECR repositories with lifecycle policy and scan on push
 - [ ] ECS Fargate cluster + service module (task definition, autoscaling)
 - [ ] Application Load Balancer with HTTPS listener (ACM) and health checks
 
