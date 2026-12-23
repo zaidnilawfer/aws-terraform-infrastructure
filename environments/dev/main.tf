@@ -27,3 +27,14 @@ module "security_groups" {
   app_port = 8080 # Ticketing API (Spring Boot)
   db_port  = 3306 # MySQL
 }
+
+module "ecr" {
+  source = "../../modules/ecr"
+
+  name_prefix  = local.name
+  repositories = ["ticketing-server", "ticketing-client"]
+
+  # Dev can be torn down with images still inside; prod keeps the default.
+  force_delete       = true
+  keep_tagged_images = 10
+}

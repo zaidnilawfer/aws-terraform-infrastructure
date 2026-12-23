@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dir: [bootstrap, modules/vpc, modules/security-groups, environments/dev]
+        dir: [bootstrap, modules/vpc, modules/security-groups, modules/ecr, environments/dev]
     steps:
       - uses: actions/checkout@v4
 

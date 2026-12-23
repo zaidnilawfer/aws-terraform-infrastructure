@@ -26,3 +26,8 @@ output "security_group_ids" {
     db  = module.security_groups.db_security_group_id
   }
 }
+
+output "ecr_repository_urls" {
+  description = "ECR URLs for the Ticketing images (docker push targets)."
+  value       = module.ecr.repository_urls
+}
